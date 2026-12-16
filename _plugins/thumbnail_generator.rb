@@ -9,7 +9,7 @@ Jekyll::Hooks.register :site, :post_write do |site|
     try:
         from PIL import Image, ImageOps
     except ImportError:
-        os.system(sys.executable + " -m pip install -q Pillow")
+        os.system(sys.executable + " -m pip install -q --break-system-packages Pillow")
         from PIL import Image, ImageOps
     src_dir, dst_dir = sys.argv[1], sys.argv[2]
     for name in os.listdir(src_dir):
