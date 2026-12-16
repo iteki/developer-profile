@@ -21,6 +21,8 @@ en: &DEFAULT_EN
       section: timeline
     #- title: "Team"
       #section: team
+    - title: "Gallery"
+      section: gallery
     - title: "Contact"
       section: contact
 en-US:
