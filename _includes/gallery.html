@@ -9,13 +9,20 @@
     </div>
     <div class="row">
       {% assign photos = site.static_files | where_exp: "f", "f.path contains '/assets/img/photo/'" | sort: "name" %}
-      {% for photo in photos %}
+      {% for photo in photos limit: 11 %}
       <div class="col-md-4 col-sm-6 mb-4">
         <a href="{{ photo.path | relative_url }}" class="gallery-item">
           <img class="img-fluid" src="{{ photo.path | relative_url }}" alt="" loading="lazy" style="width:100%;height:260px;object-fit:cover;border-radius:6px;">
         </a>
       </div>
       {% endfor %}
+      {% if photos.size > 11 %}
+      <div class="col-md-4 col-sm-6 mb-4">
+        <a href="{{ site.baseurl }}/gallery/" style="display:flex;align-items:center;justify-content:center;height:260px;border:2px dashed #adb5bd;border-radius:6px;color:#6c757d;text-decoration:none;font-size:20px;">
+          <span style="text-align:center;">&#128247;<br>More photos<br><small>+{{ photos.size | minus: 11 }} more</small></span>
+        </a>
+      </div>
+      {% endif %}
     </div>
   </div>
 </section>
