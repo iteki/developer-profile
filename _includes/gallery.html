@@ -12,7 +12,7 @@
       {% for photo in photos limit: 11 %}
       <div class="col-md-4 col-sm-6 mb-4">
         <a href="{{ photo.path | relative_url }}" class="gallery-item">
-          <img class="img-fluid" src="{{ photo.path | relative_url }}" alt="" style="width:100%;height:260px;object-fit:cover;border-radius:6px;">
+          <img class="img-fluid" src="{{ site.baseurl }}/assets/img/photo/thumb/{{ photo.name }}" alt="" style="width:100%;height:260px;object-fit:cover;border-radius:6px;">
         </a>
       </div>
       {% endfor %}
@@ -26,23 +26,7 @@
     </div>
   </div>
 </section>
-<div id="galleryLightbox" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.9);z-index:9999;text-align:center;">
-  <span id="glClose" style="position:absolute;top:16px;right:28px;color:#fff;font-size:40px;cursor:pointer;">&times;</span>
-  <span id="glPrev" style="position:absolute;top:50%;left:20px;color:#fff;font-size:44px;cursor:pointer;">&#8249;</span>
-  <span id="glNext" style="position:absolute;top:50%;right:20px;color:#fff;font-size:44px;cursor:pointer;">&#8250;</span>
-  <img id="glImg" style="max-width:92%;max-height:92%;margin-top:2%;">
-</div>
-<script>
-(function(){
-  var items=[].slice.call(document.querySelectorAll('.gallery-item'));
-  var box=document.getElementById('galleryLightbox'),img=document.getElementById('glImg'),i=0;
-  function show(n){i=(n+items.length)%items.length;img.src=items[i].href;box.style.display='block';}
-  items.forEach(function(a,n){a.addEventListener('click',function(e){e.preventDefault();show(n);});});
-  document.getElementById('glClose').onclick=function(){box.style.display='none';};
-  document.getElementById('glPrev').onclick=function(e){e.stopPropagation();show(i-1);};
-  document.getElementById('glNext').onclick=function(e){e.stopPropagation();show(i+1);};
-  box.onclick=function(){box.style.display='none';};
-  document.addEventListener('keydown',function(e){if(box.style.display!=='block')return;if(e.key==='Escape')box.style.display='none';if(e.key==='ArrowLeft')show(i-1);if(e.key==='ArrowRight')show(i+1);});
-})();
-</script>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/glightbox/dist/css/glightbox.min.css">
+<script src="https://cdn.jsdelivr.net/npm/glightbox/dist/js/glightbox.min.js"></script>
+<script>GLightbox({selector:'.gallery-item'});</script>
 <!-- End Gallery -->
