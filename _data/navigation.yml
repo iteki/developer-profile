@@ -25,6 +25,8 @@ en: &DEFAULT_EN
       section: gallery
     - title: "Contact"
       section: contact
+    - title: "Recipes"
+      url: "/developer-profile/recipes/"
 en-US:
   <<: *DEFAULT_EN
 en-CA:
