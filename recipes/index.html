@@ -56,6 +56,12 @@ ol.steps{margin:0;padding-left:22px;font-size:15px}
 ol.steps li{margin:9px 0}
 .tips{background:#fdf6ec;border-radius:10px;padding:12px 14px;font-size:14px}
 .empty{text-align:center;color:#8a7a5f;padding:50px 0}
+
+@media (min-width:701px){
+ #imgwrap{height:min(82vh,900px);display:flex;align-items:center;justify-content:center;cursor:zoom-in}
+ #shot{width:auto;height:auto;max-width:100%;max-height:100%}
+ #loading{padding:0}
+}
 </style>
 </head>
 <body>
@@ -82,7 +88,7 @@ ol.steps li{margin:9px 0}
 <div id="zoombar">
  <button id="zin">＋ 放大</button>
  <button id="zout">－ 缩小</button>
- <button id="zfit">全宽</button>
+ <button id="zfit">适应</button>
 </div>
 
 <script>
@@ -197,11 +203,14 @@ function applyZoom(){
   img.style.transform = `translate(${tx}px,${ty}px) scale(${scale})`;
   badge.style.display = scale > 1.01 ? "block" : "none";
   badge.textContent = Math.round(scale*100) + "%";
+  wrap.style.cursor = scale > 1.01 ? "grab" : "";
 }
 function clampPan(){
-  const w = wrap.clientWidth, h = img.clientHeight;
-  tx = Math.min(0, Math.max(w - w*scale, tx));
-  ty = Math.min(0, Math.max(h - h*scale, ty));
+  const W = wrap.clientWidth, H = wrap.clientHeight;
+  const w = img.offsetWidth, h = img.offsetHeight;
+  const ox = img.offsetLeft, oy = img.offsetTop;
+  tx = w*scale <= W ? 0 : Math.min(-ox, Math.max(W - ox - w*scale, tx));
+  ty = h*scale <= H ? 0 : Math.min(-oy, Math.max(H - oy - h*scale, ty));
   if(scale <= 1){ tx = 0; ty = 0; }
 }
 function setZoom(s, cx, cy){
@@ -209,8 +218,8 @@ function setZoom(s, cx, cy){
   const rect = wrap.getBoundingClientRect();
   const px = (cx ?? rect.left + rect.width/2) - rect.left;
   const py = (cy ?? rect.top + rect.height/2) - rect.top;
-  tx = px - (px - tx) * (s/scale);
-  ty = py - (py - ty) * (s/scale);
+  tx = px - img.offsetLeft - (px - img.offsetLeft - tx) * (s/scale);
+  ty = py - img.offsetTop - (py - img.offsetTop - ty) * (s/scale);
   scale = s; clampPan(); applyZoom();
 }
 function resetZoom(){ scale = 1; tx = 0; ty = 0; applyZoom(); }
@@ -252,6 +261,18 @@ function endPointer(e){
 }
 wrap.addEventListener("pointerup", endPointer);
 wrap.addEventListener("pointercancel", endPointer);
+
+
+/* PC: 滚轮只在光标位于图片上时缩放, 图片外正常滚动页面 */
+wrap.addEventListener("wheel", e => {
+  if(window.innerWidth <= 700) return;
+  const r = img.getBoundingClientRect();
+  const over = e.clientX >= r.left && e.clientX <= r.right &&
+               e.clientY >= r.top && e.clientY <= r.bottom;
+  if(!over) return;
+  e.preventDefault();
+  setZoom(scale * Math.exp(-e.deltaY * 0.0015), e.clientX, e.clientY);
+}, {passive:false});
 
 loadIndex().catch(() => { $("count").textContent = "数据加载失败，检查网络后刷新"; });
 </script>
