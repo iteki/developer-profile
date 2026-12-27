@@ -23,10 +23,12 @@ en: &DEFAULT_EN
       #section: team
     - title: "Gallery"
       section: gallery
-    - title: "Contact"
-      section: contact
     - title: "Recipes"
       url: "/developer-profile/recipes/"
+    - title: "Balatro98"
+      url: "/developer-profile/balatro98/"
+    - title: "Contact"
+      section: contact
 en-US:
   <<: *DEFAULT_EN
 en-CA:
