@@ -39,13 +39,32 @@ dialog::backdrop{background:#00141488}
 footer{border:1px inset white;margin:4px}
 #rule{background:#fff6c9;padding:6px;margin:4px 0}
 @media(max-width:780px){#rack{grid-template-columns:repeat(7,1fr);row-gap:22px}#stage{min-height:92px}#stage strong{font-size:21px}body{padding:2px}.body,#felt,.panel{padding:5px}.stats b{font-size:16px}#slots{font-size:11px;gap:2px}#slots div{padding:3px}button.btn{padding:5px 8px}}
+
+#main{position:relative;max-width:none;transform-origin:top left;margin:0}
+#frame{margin:auto}#grip{position:absolute;bottom:0;right:0;cursor:nwse-resize;background:repeating-linear-gradient(-45deg,#444 0 1px,white 1px 3px);width:19px;height:19px;clip-path:polygon(100% 0,100% 100%,0 100%);touch-action:none}
+#counts{display:flex;justify-content:space-around;align-items:center;gap:4px;background:#eee;border:2px inset white;padding:5px;flex-wrap:wrap}
+#counts b{font-size:16px;color:navy}#counts i{color:#922;font-style:normal}
+#slots .owned{cursor:grab;position:relative}#slots .owned button{padding:1px 6px}
+#slots .lit{background:#ffe581;outline:2px solid navy}
+.tile.extra{outline-color:#aaa;filter:grayscale(1);opacity:.76}
+.tile.extra:after{content:"随出";position:absolute;top:-16px;background:#333;color:white;font-size:10px;left:0;right:0}
+.tile.hit{background:#ffdc54;transform:translateY(-22px)}
+@keyframes draw{from{transform:translate(20px,-55px) rotate(8deg);opacity:0}}
+@keyframes away{to{transform:translateY(-65px);opacity:0}}
+@keyframes pop{from{transform:scale(.8);opacity:.4}}
+#stage strong{animation:pop .18s;letter-spacing:1px}
+#stage{min-height:132px;justify-items:center}
+#dlg{max-height:92vh;overflow:auto}
+table{width:100%;border-collapse:collapse;background:white}th{background:navy;color:white}td,th{padding:4px;border:1px solid gray;text-align:left}
+#speed{font:inherit}nav{gap:2px}#main nav button{padding:4px}
+@media(max-width:780px){#stage{min-height:104px}#counts b{font-size:13px}#main nav{font-size:12px}#slots .owned button{padding:1px 3px}}
 </style>
-<div class="win">
-<div class="titlebar"><span>🀄 雀狂 98.exe　—　单人闯关</span><span>MAHJONG 98</span></div>
-<nav><button class="btn" onclick="restart()">新游戏(N)</button><button class="btn" onclick="deck()">牌墙(D)</button><button class="btn" onclick="help()">牌型与规则(H)</button><button class="btn" onclick="logbook()">战绩(L)</button></nav>
+<div id="frame"><div class="win" id="main">
+<div class="titlebar"><span>🀄 雀狂 98.exe　—　单人闯关</span><span><button onclick="sizeBy(.9)">−</button> <button onclick="sizeBy(1.1)">＋</button> <button onclick="sizeBy(0)">还原</button></span></div>
+<nav><button class="btn" onclick="restart()">新游戏(N)</button><button class="btn" onclick="deck()">牌墙(D)</button><button class="btn" onclick="help()">玩法(H)</button><button class="btn" onclick="logbook()">战绩(L)</button><select id="speed" aria-label="动画速度"><option value="1">动画 · 标准</option><option value=".4">动画 · 快速</option><option value="0">关闭动画</option></select></nav>
 <div class="body">
 <div class="stats" id="stats"></div><progress id="bar"></progress>
-<div id="rule"></div>
+<div id="counts"></div><div id="rule"></div>
 <div id="slots"></div>
 <div class="panel" id="felt"><div id="stage"></div><div id="rack"></div></div>
 <div id="preview" class="panel"></div>
@@ -55,13 +74,13 @@ footer{border:1px inset white;margin:4px}
 <button class="btn" onclick="hint()">推荐组合</button>
 <button class="btn" onclick="sel=[];render()">取消选择</button>
 <button class="btn" onclick="sel=g.hand.map((_,i)=>i);render()">全选</button>
-</div></div><footer id="status"></footer></div>
+</div></div><footer id="status"></footer><div id="grip" title="拖动调整窗口大小"></div></div></div>
 <dialog class="win" id="dlg"></dialog>
 <script>
 const $=id=>document.getElementById(id),key='que98-v1',targets=[180,250,420,700,1100,1550,2300,3200,3900],
-boss={2:'禁碰 · 单独打出刻子不得分',5:'逆风 · 只有 1 次换牌',8:'终局 · 只有 3 次出牌'},
-patterns=[['单张',5,1],['对子',10,2],['顺子',20,3],['刻子',30,4],['杠子',60,6],['双顺（相同）',80,8],['一条龙',150,12],['四组面子＋一对',200,15],['七对子',250,20],['十三幺',500,50]],
-items=[['铜钱剑','每张筒 +20 底分'],['文昌笔','每张万 +20 底分'],['翠竹','每张条 +20 底分'],['东风令','每张字牌 +5 倍率'],['聚宝盆','每 3 金币 +1 倍率'],['招财猫','出对子 +3 金币，倍率 +6'],['步步高','顺子、双顺、一条龙 ×3'],['三生石','每打一次刻子或杠，本局永久 +3 倍率'],['独门','同一花色且至少 3 张 ×2'],['末班车','最后一次出牌 ×4'],['孤灯','单张 +80 底分，倍率 +4'],['如意','每关多一次换牌和出牌'],['春雷','每次换牌后本关 +3 倍率'],['红绳','对子与七对子 ×3'],['西窗','每次出牌 +30 底分'],['满月','含 1 或 9 时 ×2']],
+boss={2:'禁碰 · 刻子降为其他组合计分',5:'逆风 · 只有 1 次换牌',8:'终局 · 只有 3 次出牌'},
+patterns=[['单张',5,1],['对子',10,2],['顺子',20,3],['刻子',30,4],['杠子',60,6],['双顺（相同）',80,8],['一条龙',150,12],['四组面子＋一对',200,15],['七对子',250,20],['十三幺',500,50],['两对',45,4]],
+items=[['铜钱剑','每张筒 +20 底分'],['文昌笔','每张万 +20 底分'],['翠竹','每张条 +20 底分'],['东风令','每张字牌 +5 倍率'],['聚宝盆','每 3 金币 +1 倍率'],['招财猫','出对子 +3 金币，倍率 +6'],['步步高','顺子、双顺、一条龙 ×3'],['三生石','每打一次刻子或杠，本局永久 +3 倍率'],['独门','同一花色且至少 3 张 ×2'],['末班车','最后一次出牌 ×4'],['孤灯','单张 +80 底分，倍率 +4'],['如意','每关多一次换牌和出牌'],['春雷','每次换牌后本关 +3 倍率'],['红绳','对子与七对子 ×3'],['西窗','每次出牌 +30 底分'],['满月','含 1 或 9 时 ×2'],['八卦镜','复制左邻的计分效果（不含金币、次数、成长）']],
 num=t=>t%9+1,suit=t=>Math.floor(t/9),nameOf=t=>t>=27?'东南西北中發白'[t-27]:num(t)+'万筒条'[suit(t)],
 sort=a=>a.sort((a,b)=>a-b),uniq=a=>[...new Set(a)]
 function shuffle(a){for(let i=a.length-1;i;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
@@ -69,8 +88,9 @@ function run(a){return a.length===3&&a[0]<27&&suit(a[0])===suit(a[2])&&a[1]===a[
 function cut(a,b){a=a.slice();for(let x of b){let i=a.indexOf(x);if(i<0)return null;a.splice(i,1)}return a}
 function meld(a){if(!a.length)return true;let x=a[0],b=[x,x+1,x+2],r=run(b)&&cut(a,b);return (x===a[2]&&meld(a.slice(3)))||!!(r&&meld(r))}
 function kind(a){
-let n=a.length,u=uniq(a)
+let n=a.length,u=uniq(a);if(!n)return -1
 if(n&&n<=4&&u.length===1)return [0,0,1,3,4][n]
+if(n===4&&u.length===2&&a[0]===a[1]&&a[2]===a[3])return 10
 if(run(a))return 2
 if(n===6&&run(u)&&u.every(x=>a.filter(y=>x===y).length===2))return 5
 if(n===9&&u.length===9&&a[8]<27&&suit(a[0])===suit(a[8]))return 6
@@ -81,25 +101,38 @@ if(u.some(x=>{let r=cut(a,[x,x]);return r&&meld(r)}))return 7}
 return -1}
 let g,sel=[],saved=true
 const has=i=>+g.bag.includes(i)
+function target(l=g.lv){return targets[l]??Math.round(3900*1.45**(l-8))}
+function base(k){let [title,b,m]=patterns[k],l=g.levels?.[k]||0;return [title,b+10*l,m+l]}
 function score(a){
-let k=kind(a);if(k<0||g.lv===2&&k===3)return null
-let [title,b,m]=patterns[k],f=1
-for(let x of a){b+=x>=27?10:num(x);if(suit(x)<3&&has(suit(x)))b+=20;if(x>=27)m+=5*has(3)}
-b+=30*has(14);m+=has(4)*Math.floor(g.gold/3)+g.stone+3*has(12)*g.used
-if(k===1)m+=6*has(5)
-if(has(6)&&[2,5,6].includes(k))f*=3
-if(has(8)&&a.length>=3&&a.every(x=>suit(x)===suit(a[0])&&x<27))f*=2
-if(has(9)&&g.moves===1)f*=4
-if(has(10)&&!k){b+=80;m+=4}
-if(has(13)&&[1,8].includes(k))f*=3
-if(has(15)&&a.some(x=>x<27&&[1,9].includes(num(x))))f*=2
-return {k,title,b,m,f,total:b*m*f}}
-function start(){g={lv:0,gold:5,bag:[],stone:0,log:[]};round()}
+let k=kind(a);if(k<0||g.lv%9===2&&k===3)return null
+let [title,b,m]=base(k),f=1,steps=[]
+function step(label,slot=-1,card=-1){steps.push({label,b,m,f,slot,card})}
+step(title+' · 牌型')
+a.forEach((x,j)=>{let v=x>=27?10:num(x);b+=v;step(nameOf(x)+' +'+v,-1,j)})
+if(g.stone){m+=g.stone;step('三生石积累')}
+g.bag.forEach((id,j)=>{
+let i=id===16?g.bag[j-1]:id,prev=b*m*f
+if(i<3)b+=20*a.filter(x=>suit(x)===[1,0,2][i]).length
+if(i===3)m+=5*a.filter(x=>x>=27).length
+if(i===4)m+=Math.floor(g.gold/3)
+if(i===5&&k===1)m+=6
+if(i===6&&[2,5,6].includes(k))f*=3
+if(i===8&&a.length>=3&&a.every(x=>suit(x)===suit(a[0])&&x<27))f*=2
+if(i===9&&g.moves===1)f*=4
+if(i===10&&!k){b+=80;m+=4}
+if(i===12)m+=3*g.used
+if(i===13&&[1,8].includes(k))f*=3
+if(i===14)b+=30
+if(i===15&&a.some(x=>x<27&&[1,9].includes(num(x))))f*=2
+if(b*m*f!==prev)step(items[id][0]+(id===16?' · '+items[i][0]:''),j)
+})
+return {k,title,b,m,f,total:b*m*f,steps}}
+function start(){g={lv:0,gold:5,levels:{},ink:0,bag:[],stone:0,log:[]};round()}
 function round(){
 let wall=shuffle(Array.from({length:136},(_,i)=>i%34))
 if(!g.lv)for(let x of [9,10,11,12,13,14,15,16,17])wall.splice(wall.indexOf(x),1)
 let hand=g.lv?wall.splice(0,14):[...Array.from({length:9},(_,i)=>i+9),...wall.splice(0,5)]
-Object.assign(g,{wall,hand:sort(hand),moves:(g.lv===8?3:4)+has(11),changes:(g.lv===5?1:3)+has(11),used:0,points:0,state:'game',last:''});sel=[];render()}
+Object.assign(g,{wall,hand:sort(hand),moves:(g.lv%9===8?3:4)+has(11),changes:(g.lv%9===5?1:3)+has(11),used:0,points:0,state:'game',last:'',trained:false});sel=[];render();deal(g.hand)}
 function tile(x,i){
 let c=['#b32720','#144aa2','#00774e','#202538'][suit(x)],n=num(x),h=''
 const txt=(y,s,t,col=c)=>'<text x="32" y="'+y+'" text-anchor="middle" font-family="KaiTi,serif" font-weight="bold" font-size="'+s+'" fill="'+col+'">'+t+'</text>'
@@ -114,43 +147,88 @@ h+=x<18?'<circle cx="'+cx+'" cy="'+cy+'" r="'+r+'" stroke="'+col+'" stroke-width
 }}
 return '<button aria-label="'+nameOf(x)+'" aria-pressed="'+sel.includes(i)+'" class="tile '+(sel.includes(i)?'on':'')+'" onclick="toggle('+i+')"><svg viewBox="0 0 64 88"><text x="3" y="12" fill="'+c+'" font-size="11" font-weight="bold">'+(x<27?nameOf(x):'')+'</text>'+h+'</svg></button>'}
 function toggle(i){sel=sel.includes(i)?sel.filter(x=>x!==i):sel.concat(i);render()}
-const current=()=>score(sort(sel.map(i=>g.hand[i])))
-function hint(){
-let best=0
-function check(a){let s=score(a);if(s&&s.total>best){best=s.total;sel=[];for(let x of a)sel.push(g.hand.findIndex((v,i)=>x===v&&!sel.includes(i)))}}
-check(g.hand)
-for(let x of uniq(g.hand)){
-let b=[x,x+1,x+2]
-for(let a of [[x],[x,x],[x,x,x],[x,x,x,x],b,sort(b.concat(b)),Array.from({length:9},(_,i)=>x+i)])if(cut(g.hand,a))check(a)}
-render()}
-function act(play){
-if(g.state!=='game'||!sel.length)return
+function best(ids,strict=false){
+let sorted=ids.slice().sort((i,j)=>g.hand[i]-g.hand[j]),top=null
+function test(list){
+let s=score(list.map(i=>g.hand[i]))
+if(s&&(!top||(strict&&list.length!==top.ids.length?list.length>top.ids.length:s.total>top.total||s.total===top.total&&list.length>top.ids.length)))top={...s,ids:list}
+}
+test(sorted)
+if(strict&&(top||ids.length>5))return top
+
+let groups={}
+for(let i of sorted)(groups[g.hand[i]]??=[]).push(i)
+let keys=Object.keys(groups).map(Number)
+for(let x of keys){
+let a=groups[x]
+for(let n=1;n<=a.length;n++)test(a.slice(0,n))
+if(a.length>=2)for(let y of keys)if(y>x&&groups[y].length>=2)test(a.slice(0,2).concat(groups[y].slice(0,2)))
+if(x<27&&num(x)<=7&&groups[x+1]&&groups[x+2]){
+for(let n of [1,2])if([x,x+1,x+2].every(y=>groups[y].length>=n))test([x,x+1,x+2].flatMap(y=>groups[y].slice(0,n)))}
+if(x<27&&num(x)===1){let r=Array.from({length:9},(_,j)=>groups[x+j]?.[0]);if(!r.includes(undefined))test(r)}
+}
+return top}
+const current=()=>best(sel,true)
+function hint(){sel=best(g.hand.map((_,i)=>i)).ids;render()}
+let busy=false,skip=false
+const delay=ms=>skip||!+$('speed').value?Promise.resolve():new Promise(r=>setTimeout(r,ms*+$('speed').value))
+function deal(cards){
+let indices=[],left=cards.slice()
+for(let i=g.hand.length-1;i>=0;i--){let j=left.indexOf(g.hand[i]);if(j>=0){indices.unshift(i);left.splice(j,1)}}
+if(!skip&&+$('speed').value)indices.forEach((i,j)=>$('rack').children[i].style.animation='draw '+(.26*+$('speed').value)+'s '+(.045*j*+$('speed').value)+'s backwards')
+}
+async function showScore(s,play){
+busy=true;skip=false
+for(let id of ['actions','rack','slots','counts'])$(id).inert=true
+let nodes=$('rack').children
+function frame(t,v){$('stage').innerHTML='<div>'+t+'</div><strong>'+v+'</strong>'+btn('跳过动画','skip=true')}
+if(play){
+for(let p of s.steps){
+if(skip)break
+let el=p.card>=0?nodes[s.ids[p.card]]:p.slot>=0?$('slots').children[p.slot]:null
+el?.classList.add(p.card>=0?'hit':'lit')
+frame(p.label,p.b+' × '+p.m+(p.f>1?' × '+p.f:''))
+await delay(Math.min(245,1900/s.steps.length))
+el?.classList.remove('hit','lit')
+}
+frame(s.title+'　+'+s.total,g.points+' → '+(g.points+s.total))
+await delay(460)
+}else frame('弃牌并补齐',sel.length+' 张')
+if(!skip&&+$('speed').value)for(let i of sel)nodes[i].style.animation='away '+.23*+$('speed').value+'s forwards'
+await delay(240)
+for(let id of ['actions','rack','slots','counts'])$(id).inert=false
+busy=false
+}
+async function act(play){
+if(busy||g.state!=='game'||!sel.length)return
 let s=current()
 if(play){
 if(!s||!g.moves)return
-g.points+=s.total;g.moves--;if(s.k===1)g.gold+=3*has(5);if([3,4].includes(s.k))g.stone+=3*has(7)
-g.last=s.title+'　+'+s.total;g.log.unshift('第 '+(g.lv+1)+' 关　'+g.last+'　'+sort(sel.map(i=>g.hand[i])).map(nameOf).join(' '))
+await showScore(s,true);g.points+=s.total;g.moves--;if(s.k===1)g.gold+=3*has(5);if([3,4].includes(s.k))g.stone+=3*has(7)
+g.last=s.title+'　+'+s.total;g.log.unshift('第 '+(g.lv+1)+' 关　'+g.last+'　'+s.ids.map(i=>nameOf(g.hand[i])).join(' ')+(s.ids.length<sel.length?'　随出 '+sel.filter(i=>!s.ids.includes(i)).map(i=>nameOf(g.hand[i])).join(' '):''))
 }else{
 if(!g.changes||sel.length>5)return
-g.used++;g.changes--;g.last='已换 '+sel.length+' 张'}
-g.hand=sort(g.hand.filter((_,i)=>!sel.includes(i)).concat(g.wall.splice(0,sel.length)));sel=[]
-if(g.points>=targets[g.lv]){
+await showScore(s,false);g.used++;g.changes--;g.last='已换 '+sel.length+' 张'}
+let drawn=g.wall.splice(0,sel.length);g.hand=sort(g.hand.filter((_,i)=>!sel.includes(i)).concat(drawn));sel=[]
+if(g.points>=target()){
 if(g.lv===8)g.state='win'
-else{g.gold+=6+g.moves;g.state='shop';roll()}}
+else{g.interest=Math.min(5,Math.floor(g.gold/5));g.gold+=6+g.moves+g.interest;g.state='shop';roll()}}
 else if(!g.moves)g.state='lost'
-render();resume()}
+render();deal(drawn);skip=false;resume()}
 function render(){
 try{localStorage.setItem(key,JSON.stringify(g))}catch{saved=false}
 let s=current()
-$('stats').innerHTML=['关卡<b>'+(g.lv+1)+' / 9</b>','目标<b>'+targets[g.lv]+'</b>','得分<b>'+g.points+'</b>','金币<b style="color:#925400">$ '+g.gold+'</b>'].map(t=>'<div class="panel">'+t+'</div>').join('')
-$('bar').value=Math.min(1,g.points/targets[g.lv])
-$('rule').textContent=boss[g.lv]?'★ 首领　'+boss[g.lv]:!g.lv?'新手局　试着选出一筒到九筒，或点击「推荐组合」。':'普通关　剩余出牌次数每次奖励 1 金币。'
-$('slots').innerHTML=Array.from({length:5},(_,i)=>g.bag[i]!=null?'<div class="owned"><b>'+items[g.bag[i]][0]+'</b><br>'+items[g.bag[i]][1]+'</div>':'<div>道具槽 0'+(i+1)+'<br>空闲</div>').join('')
-$('stage').innerHTML='<div>東　 ·　 南　 ·　 西　 ·　 北</div><strong>'+(g.last||'雀 狂　九 局 试 炼')+'</strong><div>距过关还差 '+Math.max(0,targets[g.lv]-g.points)+' 分</div>'
+$('stats').innerHTML=['关卡<b>'+(g.lv+1)+(g.lv<9?' / 9':' ∞')+'</b>','目标<b>'+target()+'</b>','得分<b>'+g.points+'</b>','金币<b style="color:#925400">$ '+g.gold+'</b>'].map(t=>'<div class="panel">'+t+'</div>').join('')
+$('bar').value=Math.min(1,g.points/target())
+$('rule').textContent=boss[g.lv%9]?'★ 首领　'+boss[g.lv%9]:!g.lv?'新手局　试着选出一筒到九筒，或点击「推荐组合」。':'普通关　剩余出牌次数每次奖励 1 金币。'
+$('counts').innerHTML=btn('▤ 牌型大全','help()')+'<b>剩余出牌 '+g.moves+' 次</b><b><i>弃牌 '+g.changes+' 次</i></b>'+btn('点金符 ×'+(g.ink||0),'ink()',!g.ink||sel.length!==2)
+$('slots').innerHTML=Array.from({length:5},(_,i)=>g.bag[i]!=null?slot(i):'<div>道具槽 0'+(i+1)+'<br>空闲</div>').join('')
+$('stage').innerHTML='<div>東　 ·　 南　 ·　 西　 ·　 北</div><strong>'+(g.last||'雀 狂　九 局 试 炼')+'</strong><div>距过关还差 '+Math.max(0,target()-g.points)+' 分</div>'
 $('rack').innerHTML=g.hand.map(tile).join('')
-$('preview').innerHTML=s?s.title+'　<b style="color:#004fa4">'+s.b+'</b> × <b style="color:#a11000">'+s.m+'</b>'+(s.f>1?' × '+s.f:'')+' = <b>'+s.total+'</b>':sel.length?'组合无效或受首领限制，请重新选牌':'点击麻将牌选择　·　无需胡牌即可得分'
+if(s)for(let i of sel)if(!s.ids.includes(i))$('rack').children[i].classList.add('extra')
+$('preview').innerHTML=s?s.title+(sel.length>s.ids.length?'（随出 '+(sel.length-s.ids.length)+' 张不计分）':'')+'　<b style="color:#004fa4">'+s.b+'</b> × <b style="color:#a11000">'+s.m+'</b>'+(s.f>1?' × '+s.f:'')+' = <b>'+s.total+'</b>':sel.length?'普通出牌限 5 张，超出须完整成型。请检查首领限制。':'点击麻将牌选择　·　无需胡牌即可得分'
 $('play').disabled=!s;$('swap').disabled=!sel.length||sel.length>5||!g.changes
-$('play').textContent='出牌 ('+g.moves+')';$('swap').textContent='换牌 ('+g.changes+')'
+$('play').textContent='出牌 ('+g.moves+')';$('swap').textContent='弃牌补牌 ('+g.changes+')'
 $('status').textContent='已选 '+sel.length+' / 14　│　牌墙 '+g.wall.length+'　│　永久倍率 +'+g.stone+'　│　'+(saved?'本机自动保存':'浏览器禁止存档')}
 function btn(label,fn,off=false){return '<button class="btn" '+(off?'disabled':'')+' onclick="'+fn+'">'+label+'</button>'}
 function dialog(t,h,close=true){
@@ -162,14 +240,39 @@ function roll(){g.offers=shuffle(items.map((_,i)=>i).filter(i=>!has(i))).slice(0
 function buy(i){if(!g.offers.includes(i)||g.gold<5||g.bag.length>=5)return;g.gold-=5;g.bag.push(i);g.offers=g.offers.filter(x=>x!==i);render();resume()}
 function sell(i){g.bag.splice(i,1);g.gold+=2;render();resume()}
 function resume(){
-if(g.state==='shop')dialog('过关　·　杂货铺　　$ '+g.gold,'本关奖励 $'+(6+g.moves)+' 已到账　下关目标 '+targets[g.lv+1]+' 分<br>'+(boss[g.lv+1]||'普通关')+
+if(g.state==='shop')dialog('过关　·　杂货铺　　$ '+g.gold,'过关 $6 ＋ 余手 $'+g.moves+' ＋ 利息 $'+(g.interest||0)+' 已到账　下关目标 '+target(g.lv+1)+' 分<br>'+(boss[(g.lv+1)%9]||'普通关')+
 g.offers.map(i=>'<div class="item panel"><span><b>'+items[i][0]+'</b>　'+items[i][1]+'</span>'+btn('买 $5','buy('+i+')',g.gold<5||g.bag.length>=5)+'</div>').join('')+
-'<p>持有道具（点击出售）</p>'+g.bag.map((x,i)=>btn(items[x][0]+' +$2','sell('+i+')')).join(' ')+'<hr>'+btn('刷新 $2','g.gold-=2;roll();render();resume()',g.gold<2)+' '+btn('进入下一关 →','closeDlg();g.lv++;round()'),false)
-else if(g.state!=='game')dialog(g.state==='win'?'九关全胜！':'本轮结束','第 '+(g.lv+1)+' 关　'+g.points+' / '+targets[g.lv]+' 分<p>'+btn('再来一局','closeDlg();start()')+'<hr>'+g.log.join('<br>'),false)}
+'<div class="panel">研习牌型　'+(g.trained?'本关已研习':'<select id="train">'+patterns.map(([t],i)=>'<option value="'+i+'">'+t+' Lv.'+(1+(g.levels?.[i]||0))+'</option>').join('')+'</select>'+btn('升级 $4','train()',g.gold<4))+'<br>每级 +10 底分、+1 倍率，每店限一次。<hr>点金符 '+(g.ink||0)+'/2　'+btn('买 $3','g.ink=(g.ink||0)+1;g.gold-=3;render();resume()',g.gold<3||g.ink>=2)+'<br>选两张手牌，把第二张变成第一张。</div><p>持有道具（点击出售）</p>'+g.bag.map((x,i)=>btn(items[x][0]+' +$2','sell('+i+')')).join(' ')+'<hr>'+btn('刷新 $2','g.gold-=2;roll();render();resume()',g.gold<2)+' '+btn('进入下一关 →','closeDlg();g.lv++;round()'),false)
+else if(g.state!=='game')dialog(g.state==='win'?'九关全胜！':'本轮结束','第 '+(g.lv+1)+' 关　'+g.points+' / '+target()+' 分<p>'+(g.state==='win'?btn('继续无尽','closeDlg();g.interest=Math.min(5,Math.floor(g.gold/5));g.gold+=6+g.moves+g.interest;g.state=&quot;shop&quot;;roll();render();resume()'):'')+btn('再来一局','closeDlg();start()')+'<hr>'+g.log.join('<br>'),false)}
 function deck(){dialog('剩余牌墙 · '+g.wall.length,Array.from({length:34},(_,i)=>nameOf(i)+' × '+g.wall.filter(x=>x===i).length).join('　 '))}
 function logbook(){dialog('本轮出牌记录',g.log.join('<br>')||'还没有出牌。')}
-function help(){dialog('雀狂 98 · 单人玩法','选一组牌出牌得分，累计达到目标就过关。每关重新洗 136 张牌，通常有 4 次出牌、3 次换牌，每次换 1～5 张。出牌和换牌后补满 14 张。推荐组合只考虑当前最高分。<hr>'+patterns.map(([n,b,m])=>n+'　'+b+' × '+m).join('<br>')+'<hr>底分加上牌面点数，字牌每张计 10。顺子限同花色连续三张。一条龙为同色 1 至 9。普通胡牌为四组顺子或刻子加一对。七对子需七种牌。十三幺为三门 1、9 与七种字牌各一张，再重复其中一张。特殊胡牌优先。<p>道具可叠加，限本轮有效。三生石从下次出牌生效。过关获 6 金币加剩余出牌奖励。每三关有一位首领。')}
+function train(){let k=+$('train').value;g.levels??={};g.levels[k]=(g.levels[k]||0)+1;g.gold-=4;g.trained=true;render();resume()}
+function ink(){if(g.ink&&sel.length===2){g.ink--;g.hand[sel[1]]=g.hand[sel[0]];sort(g.hand);sel=[];g.last='点金符 · 已改牌';render()}}
+function slot(i){let x=g.bag[i];return '<div class="owned" draggable="true" ondragstart="drag='+i+'" ondragover="event.preventDefault()" ondrop="event.preventDefault();move(drag,'+i+')"><b>'+items[x][0]+'</b><br>'+items[x][1]+'<br>'+btn('◀','move('+i+','+(i-1)+')',!i)+btn('▶','move('+i+','+(i+1)+')',i===g.bag.length-1)+'</div>'}
+let drag=-1
+function move(i,j){if(i<0||j<0||j>=g.bag.length||busy)return;g.bag.splice(j,0,g.bag.splice(i,1)[0]);drag=-1;render()}
+function help(){
+let ex=['任意一张','五万 五万','三四五条','东东东','中中中中','两组一二三筒','同花色 1 到 9','四组顺子或刻子＋一对','七种不同的对子','三门 1、9 与东南西北中發白各一，再重复其中一张','二筒二筒 西西']
+dialog('雀狂 98 · 牌型大全与规则','每关累计达标过关。无需胡牌，普通出牌可选 1～5 张；超过 5 张须整组成型。完整牌型优先，否则优先选计分张数最多的一组，同张数取高分。灰色牌随出并补齐，不计分、不触发道具。<p>弃牌只消耗弃牌次数，每次换 1～5 张。推荐组合只看当前得分。</p><table><tr><th>牌型</th><th>举例 / 条件</th><th>底分×倍率</th></tr>'+[0,1,10,2,3,4,5,6,7,8,9].map(k=>{let [n,b,m]=base(k);return '<tr><td>'+n+' Lv.'+(1+(g.levels?.[k]||0))+'</td><td>'+ex[k]+'</td><td>'+b+' × '+m+'</td></tr>'}).join('')+'</table><p>计分牌点数加入底分，字牌每张 10 分。道具加法先算，翻倍最后结算。拖动道具或按箭头换位，八卦镜只复制紧邻左边的计分效果。三生石从下次出牌生效。</p>每关重洗 136 张，通常出牌 4 次、弃牌 3 次。过关奖励 6 金币，每次剩余出牌另加 1，每存 5 金币获 1 利息（最多 5）。每三关一位首领，九关胜利后可继续无尽模式。道具与等级仅在本轮保留。')}
+let width=0
+try{width=+localStorage.getItem('queWidth')||0;$('speed').value=localStorage.getItem('queSpeed')??(matchMedia('(prefers-reduced-motion: reduce)').matches?'0':'1')}catch{}
+function fit(){
+let avail=document.documentElement.clientWidth-(innerWidth<=780?8:24)
+let natural=Math.max(320,Math.min(avail,1180)),w=Math.max(300,Math.min(width||natural,2400))
+$('main').style.width=natural+'px';$('main').style.transform='scale('+w/natural+')'
+$('frame').style.width=w+'px';$('frame').style.height=$('main').offsetHeight*w/natural+'px'}
+function resize(w){width=w?Math.min(2400,Math.max(300,w)):0;fit();try{localStorage.setItem('queWidth',width)}catch{}}
+function sizeBy(f){resize($('frame').offsetWidth*f)}
+$('grip').onpointerdown=e=>{let x=e.clientX,y=e.clientY,w=$('frame').offsetWidth;$('grip').setPointerCapture(e.pointerId)
+$('grip').onpointermove=p=>{if(!p.buttons)return;let dx=p.clientX-x,dy=p.clientY-y;resize(w+(Math.abs(dx)>Math.abs(dy)?dx*(w<innerWidth?2:1):dy*1.6))}
+$('grip').onlostpointercapture=()=>$('grip').onpointermove=null}
+$('main').querySelector('.titlebar').ondblclick=e=>{if(e.target.tagName!=='BUTTON')resize(0)}
+$('speed').onchange=()=>{try{localStorage.setItem('queSpeed',$('speed').value)}catch{}}
+new ResizeObserver(fit).observe($('main'));window.addEventListener('resize',fit)
+document.addEventListener('click',e=>{if(busy&&!e.target.closest('#stage')){e.preventDefault();e.stopPropagation()}},true)
+document.addEventListener('keydown',e=>{if(busy||$('dlg').open||e.target.tagName==='SELECT')return;({n:restart,h:help,d:deck,l:logbook})[e.key.toLowerCase()]?.()})
 $('dlg').oncancel=e=>{if(g.state!=='game')e.preventDefault()}
 try{g=JSON.parse(localStorage.getItem(key))}catch{}
-if(g){render();resume()}else start()
+if(g){render();resume();if(g.state==="game")deal(g.hand)}else start();fit()
 </script></html>
+
