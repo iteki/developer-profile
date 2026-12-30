@@ -176,13 +176,80 @@ body.resizing{user-select:none}
 .deck-fan .ed-negative{color:white}
 .deck-fan>div:hover{position:relative;z-index:4}
 .deck-fan .debuff::after{content:"削弱";position:absolute;background:#920000;color:white;left:0;top:43px}
+.px{display:none}#skinToggle{cursor:pointer;margin-right:10px;font:bold 13px sans-serif}
+body.night{background:#081520;color:#f9f6da;font:14px/1.45 "Microsoft YaHei",sans-serif}
+.night #stage{border-radius:14px;box-shadow:0 14px 44px #0009}
+.night .win{background:radial-gradient(ellipse at 70% 42%,#216e64,#103640 75%);border:0;color:#fffbe4;box-shadow:none}
+.night .titlebar{background:#111e31;padding:8px 14px;letter-spacing:2px}
+.night #maintitle>span:first-child{font-size:0}
+.night #maintitle>span:first-child:after{content:"✦   星幕牌局    /    NIGHT ARCADE";font:bold 16px monospace;color:#ffcf67}
+.night .tb-btns span,.night #skinToggle,.night button.btn,.night input,.night select{border:0;border-radius:6px;background:#34607a;color:white;font-weight:bold;box-shadow:0 3px #0b1826;padding:7px 14px;text-shadow:0 1px #0006;outline:none}
+.night .tb-btns span{width:26px;padding:3px;text-align:center}
+.night #skinToggle,.night .btn.primary,.night button.btn[aria-pressed=true]{background:#ffb949;color:#301931;text-shadow:none}
+.night .btn:disabled{opacity:.48;box-shadow:none}
+.night .btn:enabled:hover,.night .deckopt:hover{filter:brightness(1.16);transform:translateY(-2px)}
+.night .panel,.night .rack>div,.night .chopt,.night #log,.night .deckopt,.night .rail{border:1px solid #ffffff26;border-radius:10px;background:#132637e8;color:#fff8de;box-shadow:0 4px #07172066}
+.night .deckgrid{display:grid;grid-template-columns:repeat(8,1fr);gap:10px}
+.night .deckopt{width:auto;padding:10px;font-size:12px}
+.night .deckopt b,.night h3,.night .price,.night .money{color:#ffd56a;font-size:16px}
+.night .deckopt.sel,.night .blindbox.cur,.night .sel{outline:3px solid #ffce53;outline-offset:1px}
+.night .small,.night .rail .details{color:#cfe3ed}
+.night .rail{padding:9px;background:#0e1a28}
+.night .rail .panel,.night #preview{background:#20394a;border:none}
+.night .rail .blind{background:linear-gradient(125deg,#983552,#562742)}
+.night .bigscore{color:#fff6c1;font:bold 31px monospace}
+.night .anim-counters span{border-radius:7px;font:bold 26px monospace;background:#207ee8}
+.night .anim-counters .mult{background:#df394b}
+.night .rack>div{background:#09262e96}
+.night .rack .empty{background:#07192852;border:2px dashed #ffffff27;border-radius:10px;color:#91c1ba}
+.night .felt{background:radial-gradient(#ffffff0a 1px,transparent 1px) 0 0/5px 5px,radial-gradient(ellipse,#218269,#104e47);border:2px solid #e5ffcb35;border-radius:18px;box-shadow:inset 0 0 44px #00252a88}
+.night .table-area{min-height:192px}
+.night .hint{font-size:32px;letter-spacing:8px;color:#dcffd32f}
+.night button.action{font-size:18px;padding:12px 26px}
+.night button.action:enabled{background:#228bf4;box-shadow:0 5px #13427a}
+.night button.discard:enabled{background:#ed4956;box-shadow:0 5px #912238}
+.night .card,.night .joker,.night .cons{border:1px solid #14172a;border-radius:7px;color:#182033}
+.night .card.red{color:#d32c46}
+.night .card.ed-negative,.night .joker.ed-negative{color:white}
+.night .card.ed-negative .px{filter:invert(1)}
+.night .card .tag{color:#292035}
+.night .card .mid,.night .back>div{display:none}
+.night .px{display:block;width:58px;height:76px;background:var(--night-sheet) var(--sx) var(--sy)/1600% 2400% no-repeat;image-rendering:pixelated;margin:auto;pointer-events:none}
+.night .art,.night .bossface{font-size:0!important;line-height:0;white-space:normal}
+.night .card>.px{position:absolute;inset:0;width:56px;height:76px}
+.night .back>.px{width:100%;height:100%}
+.night .deckopt .px,.night .bossface .px{width:76px;height:99px;margin:4px auto 9px}
+.night .pile{background:#1c183d;color:#fff;border:2px solid #ffd06e;border-radius:7px;box-shadow:3px 3px #815787,6px 6px #262344}
+.night .pile .px{width:28px;height:36px}
+.night .levels tr,.night .levels th,.night .deck-count th,.night .pile-tip{background:#153549;color:#fff}
+.night .levels tr:nth-child(odd){background:#20475b}
+.night .chips:not(#anim-chips){color:#65c5ff}.night .mult:not(#anim-mult){color:#ff8387}
+.night .hand>div:hover{filter:drop-shadow(0 0 6px #fff7a577)}
+.night .anim-total.show{font-size:25px;text-shadow:0 0 14px orange}
+.night .float-txt{border-radius:7px;box-shadow:0 3px #141522;padding:4px 10px}
+.night .trig:before,.night .anim-total.show:after{content:"✦";position:absolute;pointer-events:none;color:gold;text-shadow:28px -14px #fff,-20px 6px #ffa11a,47px 20px #fff3a1,-10px -26px #ffac55;animation:flare calc(.46s * var(--timing,1)) ease-out forwards}
+@keyframes flare{from{transform:scale(.35)}to{transform:translateY(-20px) scale(1.6) rotate(30deg);opacity:0}}
+@media(prefers-reduced-motion:no-preference){.night #app.scoring .table-cards{animation:none}.night #app.scoring .table-cards>div{animation:cast calc(.3s * var(--timing)) ease-out backwards}.night .table-cards>div:nth-child(even){--twist:12deg}.night .hand .card{transition:transform .14s}}
+@keyframes cast{from{transform:translateY(140px) rotate(var(--twist,-12deg));opacity:.2}75%{transform:translateY(-9px)}}
+
+.night .card>.px{width:48px;height:72px}
+.night .card.back>.px{width:100%;height:100%}
+.night .card.enh-stone .mid{display:block}
+.night .voucher-card{background:#392b50!important;color:white!important}
+.night .rack .slots{align-items:stretch}
+.night .rack .joker,.night .rack .cons{transition:translate .15s}
+.night .rack .joker:hover,.night .rack .cons:hover{translate:0 -5px;z-index:3}
+.night .felt{position:relative;isolation:isolate}
+.night .felt:before{content:"";position:absolute;inset:0;pointer-events:none;z-index:-1;border-radius:inherit;background:repeating-radial-gradient(ellipse at 50% 40%,transparent 0 32px,#b4ffe206 33px 34px,transparent 35px 48px)}
+@media(prefers-reduced-motion:no-preference){.night .felt:before{animation:tide 9s ease-in-out infinite alternate}}
+@keyframes tide{to{transform:scale(.94);opacity:.32}}
 </style>
 </head>
 <body>
 <dialog class="win" id="deck-view"></dialog>
 <div id="stage">
 <div class="win" id="mainwin">
- <div class="titlebar" id="maintitle" title="双击恢复默认窗口大小"><span>🃏 小丑牌98.exe — Balatro（Win98 对话框版）</span><span class="tb-btns"><span title="缩小窗口" style="cursor:pointer" onclick="zoomWin(0.9)">－</span><span title="放大窗口" style="cursor:pointer" onclick="zoomWin(1.1)">＋</span><span title="重置窗口大小" style="cursor:pointer" onclick="resetWinSize()">▣</span><span title="返回主菜单" style="cursor:pointer" onclick="backToMenu()">✕</span></span></div>
+ <div class="titlebar" id="maintitle" title="双击恢复默认窗口大小"><span>🃏 小丑牌98.exe — Balatro（Win98 对话框版）</span><span class="tb-btns"><button id="skinToggle" onclick="switchSkin(!document.body.classList.contains('night'))">切换精灵版</button><span title="缩小窗口" style="cursor:pointer" onclick="zoomWin(0.9)">－</span><span title="放大窗口" style="cursor:pointer" onclick="zoomWin(1.1)">＋</span><span title="重置窗口大小" style="cursor:pointer" onclick="resetWinSize()">▣</span><span title="返回主菜单" style="cursor:pointer" onclick="backToMenu()">✕</span></span></div>
  <div class="body" id="app"></div>
 </div>
 <div class="rsz rsz-r" data-dir="r" title="拖动缩放窗口"></div>
@@ -1953,7 +2020,7 @@ function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;")}
 function cardHTML(c,opts){
   opts=opts||{};
   if(c.facedown&&!opts.reveal){
-    return '<div class="card'+(opts.sel?' sel':'')+'" style="background:repeating-linear-gradient(45deg,#000080,#000080 6px,#1084d0 6px,#1084d0 12px)" '+(opts.onclick?'onclick="'+opts.onclick+'"':"")+'><div style="color:#fff;text-align:center;margin-top:34px;font-size:22px">?</div></div>';
+    return '<div class="card back'+(opts.sel?' sel':'')+'" style="background:repeating-linear-gradient(45deg,#000080,#000080 6px,#1084d0 6px,#1084d0 12px)" '+(opts.onclick?'onclick="'+opts.onclick+'"':"")+'>'+pixel(383)+'<div style="color:#fff;text-align:center;margin-top:34px;font-size:22px">?</div></div>';
   }
   const suit=SUITS[c.suit];
   const cls=["card",suit.red?"red":"",c.debuff?"debuff":"",c.enh?"enh-"+c.enh:"",c.edition?"ed-"+c.edition:"",opts.sel?"sel":""].join(" ");
@@ -1967,6 +2034,7 @@ function cardHTML(c,opts){
   if(c.bonusChips)title+=" 额外+"+c.bonusChips+"筹码";
   return '<div class="'+cls+'" title="'+esc(title)+'" '+(opts.onclick?'onclick="'+opts.onclick+'"':"")+'>'
     +'<div class="tl">'+label+'<br>'+suit.s+'</div>'
+    +(c.enh==='stone'?'':pixel((c.rank-2)*4+c.suit))
     +'<div class="mid">'+mid+'</div>'
     +'<div class="br">'+label+'<br>'+suit.s+'</div>'
     +(c.seal?'<div class="seal" style="background:'+sealColor+'">封</div>':"")
@@ -1987,7 +2055,7 @@ function jokerHTML(j,idx,opts){
   if(j.rental)extra+=" 租赁";
   const varsDesc=jokerVarsDesc(j);
   return '<div class="'+cls+'" title="'+esc(d.name+" "+d.desc+extra)+'" '+(opts.onclick?'onclick="'+opts.onclick+'"':"")+'>'
-    +'<div class="art">'+esc(jokerArt(d))+'</div>'
+    +'<div class="art">'+pixel(64+JOKERS.indexOf(d))+esc(jokerArt(d))+'</div>'
     +'<div class="nm">'+esc(d.name)+'</div>'
     +'<div class="rarity">'+({common:"普通",uncommon:"罕见",rare:"稀有",legendary:"传奇"})[d.rarity]+'</div>'
     +'<div class="ds">'+esc(d.desc)+(varsDesc?'<br><b>'+esc(varsDesc)+'</b>':"")+(extra?'<br>'+esc(extra.trim()):"")+'</div>'
@@ -2016,7 +2084,7 @@ function consHTML(c,idx,opts){
   opts=opts||{};
   const d=consDef(c.type,c.key);
   return '<div class="cons '+c.type+(opts.sel?" sel":"")+'" title="'+esc(d.name+" "+d.desc)+'" '+(opts.onclick?'onclick="'+opts.onclick+'"':"")+'>'
-    +'<div class="art">'+d.art+'</div><div class="nm">'+esc(d.name)+'</div>'
+    +'<div class="art">'+pixel(256+[...TAROTS,...PLANETS,...SPECTRALS].findIndex(v=>v.key===d.key))+d.art+'</div><div class="nm">'+esc(d.name)+'</div>'
     +'<div class="ds">'+esc(d.desc)+(c.edition?'<br>'+EDITION[c.edition]:"")+'</div></div>';
 }
 // 用小丑牌对象跟踪变化，换位或持有两张同名牌时分别提示。
@@ -2068,7 +2136,7 @@ function menuHTML(){
   let h='<h3>选择牌组</h3><div class="deckgrid">';
   DECKS.filter(d=>!d.hidden).forEach(d=>{
     h+='<div class="deckopt'+(G.deckSel===d.key?" sel":"")+'" onclick="G.deckSel=\''+d.key+'\';render()">'
-      +'<div class="art">'+d.art+'</div><b>'+d.name+'</b><br>'+d.desc+'</div>';
+      +'<div class="art">'+pixel(224+DECKS.indexOf(d))+d.art+'</div><b>'+d.name+'</b><br>'+d.desc+'</div>';
   });
   h+='</div><h3 style="margin-top:12px">选择赌注</h3><div class="row">';
   STAKES.forEach(s=>{
@@ -2103,7 +2171,7 @@ function challengeHTML(){
     +'<div class="chgrid">';
   CHALLENGES.forEach((c,i)=>{
     const r=recs[c.key];
-    h+='<div class="chopt"><div class="art">'+c.art+'</div>'
+    h+='<div class="chopt"><div class="art">'+pixel(320+CHALLENGES.indexOf(c))+c.art+'</div>'
       +'<b>'+(i+1)+'. '+esc(c.name)+'</b> <span class="small">'+esc(c.en)+'</span>'
       +(r&&r.wins?' <span style="color:#008000;font-weight:bold">🏆已通关</span>':"")
       +'<br>'+esc(c.desc)
@@ -2205,9 +2273,9 @@ function blindSelectHTML(S){
     h+='<div class="panel blindbox'+(cur?" cur":"")+'" style="'+(done?"opacity:.45":"")+'">';
     if(i===2){
       const b=bossByKey(S.boss);
-      h+='<div class="bossface">'+esc(b.art)+'</div><b>'+b.name+'</b><br><span class="small">'+esc(b.desc)+'</span>';
+      h+='<div class="bossface">'+pixel(354+BOSSES.indexOf(b))+esc(b.art)+'</div><b>'+b.name+'</b><br><span class="small">'+esc(b.desc)+'</span>';
     }else{
-      h+='<div class="bossface">'+(i===0?"○":"◎")+'</div><b>'+names[i]+'</b>';
+      h+='<div class="bossface">'+pixel(352+i)+(i===0?"○":"◎")+'</div><b>'+names[i]+'</b>';
     }
     h+='<br>目标 <b>'+fmt(blindTarget(S,i))+'</b><br>奖励 $'+blindReward(S,i);
     if(i<2){
@@ -2298,7 +2366,7 @@ function playingHTML(S){
     <div style="text-align:center">手牌排序<br><button class="btn" aria-pressed="${G.sortMode==="rank"}" onclick="sortHand('rank')">点数</button>
     <button class="btn" aria-pressed="${G.sortMode==="suit"}" onclick="sortHand('suit')">花色</button></div>
     <button class="btn action discard" onclick="doDiscard()" ${G.sel.size&&S.discardsLeft>0?"":"disabled"}>弃牌</button>
-    <button class="pile" onclick="showDeck(false)">牌堆<br>${S.drawPile.length} / ${S.fullDeck.length}</button>
+    <button class="pile" onclick="showDeck(false)">${pixel(383)}牌堆<br>${S.drawPile.length} / ${S.fullDeck.length}</button>
     <div class="pile-tip">剩余牌 · ${S.drawPile.length} 张${deckCounts(S.drawPile)}</div></div></section>`;
 }
 function countersHTML(title,chips,mult,detail=""){
@@ -2339,7 +2407,7 @@ function shopHTML(S){
     const p=packByKey(offer.packKey);
     let cost=priceOf(S,p.cost);
     if(hasJoker(S,"astronomer")&&offer.packKey.startsWith("celestial"))cost=0;
-    h+='<div class="panel" style="text-align:center;min-width:130px"><div style="font-size:26px">🎁</div><b>'+p.name+'</b>'
+    h+='<div class="panel" style="text-align:center;min-width:130px"><div class="art" style="font-size:26px">🎁'+pixel(288+Math.max(0,PACKS.findIndex(x=>x.key===p.key)))+'</div><b>'+p.name+'</b>'
       +'<br><span class="small">'+p.of+'选'+p.choose+' · '+esc(p.desc)+'</span>'
       +(offer.sold?'<br>已售出':'<br><span class="price">$'+cost+'</span><br><button class="btn" onclick="doBuyPack('+i+')">购买并打开</button>')
       +'</div>';
@@ -2347,7 +2415,7 @@ function shopHTML(S){
   [shop.voucher,shop.voucher2].forEach((vk,vi)=>{
     if(!vk)return;
     const v=voucherByKey(vk);
-    h+='<div class="panel" style="text-align:center;min-width:130px;background:#ffffe1"><div style="font-size:26px">🎟</div><b>'+v.name+'</b>'
+    h+='<div class="panel voucher-card" style="text-align:center;min-width:130px;background:#ffffe1"><div class="art" style="font-size:26px">🎟'+pixel(224+Math.max(0,VOUCHERS.findIndex(x=>x.key===v.key)))+'</div><b>'+v.name+'</b>'
       +'<br><span class="small">'+esc(v.desc)+'</span>'
       +'<br><span class="price">$'+priceOf(S,v.cost)+'</span><br><button class="btn" onclick="doBuyVoucher('+(vi+1)+')">购买</button></div>';
   });
@@ -2794,9 +2862,78 @@ if(typeof document!=="undefined"){
     document.body.classList.remove("resizing");
   });
 }
+// Original low-resolution sprite sheet. Keep the game DOM alive during theme changes.
+function pixel(i){
+ return '<i aria-hidden="true" class="px" style="--sx:'+i%16*100/15+'%;--sy:'+Math.floor(i/16)*100/23+'%"></i>'
+}
+function nightAtlas(){
+ const sheet=document.createElement('canvas'),w=40,h=52
+ sheet.width=w*16;sheet.height=h*24
+ const c=sheet.getContext('2d'),ink='#111731',cream='#fff3cd',gold='#ffcf57'
+ const palettes=[['#fb5360','#941e55'],['#2ccfc2','#12697c'],['#ff9747','#bd3b40'],['#9281ff','#5434a4'],['#68c6ff','#2946ab'],['#b2de59','#407854'],['#ff80c5','#a32f71']]
+ function box(x,y,a,b,color){c.fillStyle=color;c.fillRect(x,y,a,b)}
+ function dot(x,y,r,color){for(let j=-r;j<=r;j++){const a=Math.floor(Math.sqrt(r*r-j*j));box(x-a,y+j,a*2+1,1,color)}}
+ function star(x,y,col){box(x-2,y,5,1,col);box(x,y-2,1,5,col)}
+ const suits=['00100/01110/11111/11111/00100/01110','01010/11111/11111/01110/00100','00100/01110/11111/01110/00100','00100/01110/00100/11111/11111/00100/01110']
+ function stamp(i,x,y,k,col){const rows=suits[i].split('/');rows.forEach((row,j)=>[...row].forEach((v,l)=>{if(v==='1')box(x+(l-2)*k,y+(j-(rows.length>>1))*k,k,k,col)}))}
+ for(let i=0;i<384;i++){
+ c.setTransform(1,0,0,1,i%16*w,Math.floor(i/16)*h)
+ const [a,b]=palettes[i%7],d=palettes[(i+3)%7][0]
+ if(i<52){
+ const suit=i%4,n=2+Math.floor(i/4),col=suit===1||suit===2?'#dc3448':ink
+ if(n<11){
+ const pattern=['','','11','111','22','212','222','2122','21122','22212','22222'][n]
+ ;[...pattern].forEach((v,j)=>{for(let l=0;l<+v;l++)stamp(suit,v==='1'?19:11+l*16,10+Math.round(31*j/(pattern.length-1)),1,col)})
+ }else if(n===14)stamp(suit,18,24,4,col)
+ else{box(9,14,22,22,col);box(12,17,16,16,cream);box(14,21,3,4,ink);box(23,21,3,4,ink);box(17,28,6,2,col);box(9,11,22,5,gold);for(let j=0;j<n-8;j++)box(9+Math.round(19*j/(n-9)),7,3,6,gold);stamp(suit,19,39,1,col)}
+ continue
+ }
+ box(1,1,38,50,ink);box(2,2,36,48,a);box(4,4,32,44,b)
+ for(let y=5;y<47;y+=4)for(let x=5+(y%8);x<35;x+=8)box(x,y,2,2,a)
+ if(i<224){
+ const v=Math.floor(Math.max(0,i-64)/7)
+ box(8,39,24,7,ink);box(10,39,20,5,d)
+ dot(20,27,13,ink);dot(20,27,11,cream)
+ for(let side of [-1,1]){
+ let x=20+side*7,y=8+((v+(side+1)*2)%7)
+ box(x-5,y,10,12,ink);box(x-4,y+1,8,11,side<0?a:d);dot(x+side*5,y,2,gold)
+ if(v%5===0)star(20+side*5,25,b)
+ else if(v%5===1){box(16+side*5,23,8,5,ink);box(17+side*5,24,3,1,a)}
+ else box(18+side*5,24,4,v%3+2,ink)
+ if(v%2)box(17+side*5,22,6,1,b)
+ }
+ box(8,17,24,4,ink);box(10,18,20,2,gold);dot(20,28,2,'#ff4556')
+ box(15,32,10,2,ink);if(v%4<2){box(14,30,2,3,ink);box(24,30,2,3,ink)}
+ stamp(v%4,19,43,1,ink)
+ }else if(i<256||i===383){
+ for(let j=0;j<15;j++){box(19-j,12+j,2*j+1,1,ink);box(19-j,40-j,2*j+1,1,ink)}
+ stamp(i%4,18,25,3,gold)
+ }else if(i>=352){
+ dot(20,26,16,ink);dot(20,26,14,gold);dot(20,26,12,b);box(10,23,20,6,ink);box(13,24,5,3,cream);box(22,24,5,3,cream);box(17,32,6,2,a)
+ }else{
+ dot(20,26,13,ink);dot(20,26,10,d);dot(22,24,8,a)
+ for(let j=4;j<36;j++)box(j,32-Math.floor(j/3),1,2,gold)
+ stamp(i%4,19,13,1,cream)
+ }
+ star(6,6,cream);star(33,45,gold)
+ }
+ document.documentElement.style.setProperty('--night-sheet','url('+sheet.toDataURL()+')')
+}
+function switchSkin(on){
+ if(on&&!document.documentElement.style.getPropertyValue('--night-sheet'))nightAtlas()
+ document.body.classList.toggle('night',on)
+ const t=document.getElementById('skinToggle')
+ t.textContent=on?'切换 Win98':'切换精灵版'
+ t.setAttribute('aria-pressed',String(on))
+ try{localStorage.setItem('joker98.theme',on?'night':'classic')}catch{}
+ applyWinSize()
+}
+
 /* ================= 启动 ================= */
 if(typeof document!=="undefined"){
   render();
+  let night=false;try{night=localStorage.getItem('joker98.theme')==='night'}catch{}
+  switchSkin(night);
 }
 if(typeof module!=="undefined"&&module.exports){
   module.exports={evaluateHand,scoreHand,newRun,CHALLENGES,challengeDef,handSize,handsPerRound,discardsPerRound,jokerSlots,priceOf,genShop,startBlind,playHand,discardCards,
