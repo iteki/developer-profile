@@ -88,6 +88,11 @@ en: &DEFAULT_EN
         desc: "Debuting in October 1996, the Pokémon Trading Card Game is based on the world introduced in the Pokémon video game series. Players can collect cards featuring their favorite Pokémon characters, build powerful decks, and face off against opponents in strategic battles.This highly social game has been sold in 14 languages and has been played in 89 countries or regions.\ [Visit the official website](https://www.pokemontcgpocket.com/)"
         image: assets/img/timeline/5.jpg
         alt:
+      - title: "Do Not Develop (请勿冲印) — Indie Web Game"
+        year: "2026"
+        desc: "A browser-based horror mystery game I designed and built as an independent project. Set in 2014, it follows a digitization project of old photo negatives from a closed photo studio, where a girl who vanished in 1999 keeps appearing in photographs she was never in. Players investigate through a fake archive website — photo galleries, guestbooks, emails, a darkroom film lightbox and image-comparison tools — to uncover what really happened. Playable in Simplified Chinese, Traditional Chinese and Japanese, on desktop and mobile.\\ [Play the game](https://iteki.github.io/qingwuchongyin/)"
+        image: https://iteki.github.io/qingwuchongyin/assets/rain.webp
+        alt: Do Not Develop key art
       - title: "To be Continue."
         year: ""
         desc: ""

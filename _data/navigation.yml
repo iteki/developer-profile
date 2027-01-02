@@ -29,6 +29,8 @@ en: &DEFAULT_EN
       url: "/developer-profile/balatro98/"
     - title: "雀狂98"
       url: "/developer-profile/mahjong98/"
+    - title: "请勿冲印"
+      url: "https://iteki.github.io/qingwuchongyin/"
     - title: "Contact"
       section: contact
 en-US:
